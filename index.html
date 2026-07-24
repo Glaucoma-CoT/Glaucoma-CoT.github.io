@@ -110,6 +110,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <li><a href="#method">Method</a></li>
       <li><a href="#dataset">Dataset</a></li>
       <li><a href="#results">Results</a></li>
+      <li><a href="#attention">Attention</a></li>
       <li><a href="#ablation">Ablations</a></li>
       <li><a href="#cite">Cite</a></li>
     </ul>
@@ -318,6 +319,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <figcaption class="figcaption"><b>Figure 10 — Diagnosis performance.</b> Our framework attains the highest overall
       precision (94.8%) and recall (94.7%) while staying balanced across glaucoma and non-glaucoma cases — for example
       96.5% glaucoma precision with 96.5% non-glaucoma specificity, avoiding the class imbalance seen in the language-model baselines.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="attention">
+  <div class="wrap">
+    <div class="eyebrow">Interpretability</div>
+    <h2>Vision-token attention on fundus images</h2>
+    <p class="lead">Our method consistently concentrates attention on clinically relevant regions associated with
+      glaucoma, with compact and well-localized patterns primarily centered on the optic cup while still capturing
+      structural information related to the neuroretinal rim. In contrast, RETFound and RetiZero exhibit substantially
+      noisier attention maps; DINOv2 produces the noisiest; and Qwen3.5-VL generates relatively clean attention
+      distributions but rarely focuses on the clinically important regions.</p>
+    <figure class="figcard">
+      <img src="assets/figures/fig9_attention.png" alt="Vision-token attention maps on fundus images for our method and baseline models across eight example cases.">
+      <figcaption class="figcaption"><b>Figure 9 — Visualization of vision-token attention on fundus images.</b>
+      Warmer colors indicate image regions receiving greater attention from the corresponding model when producing the
+      final diagnosis. Our framework consistently concentrates attention on clinically meaningful structures, whereas the
+      baseline models frequently exhibit diffuse attention or focus on anatomically irrelevant regions.</figcaption>
     </figure>
   </div>
 </section>
